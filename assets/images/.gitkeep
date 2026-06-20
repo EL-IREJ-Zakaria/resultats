@@ -1,0 +1,20 @@
+# Assets Directory
+
+This directory contains application assets like images, icons, and other resources.
+
+## Structure
+
+```
+assets/
+└── images/
+    └── (Add your images here)
+```
+
+## Usage
+
+To use assets in the application:
+
+1. Place your image files in the `assets/images/` directory
+2. Reference them in code using: `Image.asset('assets/images/your_image.png')`
+
+Note: All assets are already configured in `pubspec.yaml`

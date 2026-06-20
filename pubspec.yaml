@@ -1,5 +1,5 @@
 name: resultats
-description: "A new Flutter project."
+description: "Scholar Path - Academic Journey Tracker"
 
 version: 1.0.0+1
 
@@ -10,6 +10,11 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  shared_preferences: ^2.3.4
+  fl_chart: ^0.69.2
+  animate_do: ^3.3.4
+  glassmorphism: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -18,3 +23,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/
