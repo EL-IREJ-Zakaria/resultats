@@ -478,6 +478,19 @@ class _NotesScreenState extends State<NotesScreen> {
         )
         .toList();
 
+    final hasAnyNote = matieres.any((m) => m.note != null);
+    if (!hasAnyNote) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Saisis au moins une note pour calculer.'),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        ),
+      );
+      return;
+    }
+
     final avg = _calculator.calculateAverage(matieres);
     final mention = _calculator.calculateMention(avg);
 

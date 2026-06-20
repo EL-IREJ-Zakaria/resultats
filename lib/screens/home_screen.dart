@@ -23,8 +23,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _navIndex = 0;
-
   @override
   Widget build(BuildContext context) {
     final b = Theme.of(context).brightness;
@@ -151,20 +149,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     ? AppPalette.orange
                     : AppPalette.deepNavy,
               ),
-              const SizedBox(height: 18),
-              _BottomNav(
-                index: _navIndex,
-                onChanged: (i) {
-                  setState(() => _navIndex = i);
-                  if (i == 1) {
-                    _showStats();
-                  }
-                  if (i == 2) {
-                    _toggleTheme();
-                  }
-                },
+              const SizedBox(height: 14),
+              CustomButton(
+                label: 'Statistiques',
+                icon: Iconsax.chart_21,
+                onTap: _showStats,
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: MediaQuery.of(context).padding.bottom + 16),
             ],
           ),
         ),
@@ -176,12 +167,6 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.of(
       context,
     ).push(PageTransitions.fadeSlide(FiliereScreen(level: level)));
-  }
-
-  void _toggleTheme() {
-    widget.themeMode.value = widget.themeMode.value == ThemeMode.dark
-        ? ThemeMode.light
-        : ThemeMode.dark;
   }
 
   void _showAbout() {
@@ -602,13 +587,7 @@ class _MentionScaleCard extends StatelessWidget {
     );
   }
 
-  Color _mentionColor(double average) {
-    if (average >= 16) return const Color(0xFF25D39A);
-    if (average >= 14) return AppPalette.glowBlue;
-    if (average >= 12) return AppPalette.orange;
-    if (average >= 10) return const Color(0xFFFFC14A);
-    return const Color(0xFFFF5A7A);
-  }
+  Color _mentionColor(double average) => AppPalette.mentionColor(average);
 }
 
 class _MentionScale extends StatelessWidget {
@@ -1068,81 +1047,5 @@ class _LogoBlock extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-class _BottomNav extends StatelessWidget {
-  final int index;
-  final ValueChanged<int> onChanged;
-
-  const _BottomNav({required this.index, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    final b = Theme.of(context).brightness;
-    final bg = Colors.white.withValues(
-      alpha: b == Brightness.dark ? 0.06 : 0.55,
-    );
-    final border = Colors.white.withValues(
-      alpha: b == Brightness.dark ? 0.14 : 0.24,
-    );
-    final active = b == Brightness.dark
-        ? AppPalette.glowBlue
-        : AppPalette.royalBlue;
-
-    Widget item({required int i, required IconData icon}) {
-      final selected = i == index;
-      return Expanded(
-        child: GestureDetector(
-          onTap: () => onChanged(i),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 240),
-            curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            decoration: BoxDecoration(
-              color: selected
-                  ? active.withValues(alpha: b == Brightness.dark ? 0.16 : 0.14)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Icon(
-              icon,
-              color: selected
-                  ? (b == Brightness.dark
-                        ? AppPalette.white
-                        : AppPalette.deepNavy)
-                  : Colors.white.withValues(
-                      alpha: b == Brightness.dark ? 0.72 : 0.75,
-                    ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return ClipRRect(
-          borderRadius: BorderRadius.circular(28),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: bg,
-              border: Border.all(color: border),
-            ),
-            child: Row(
-              children: [
-                item(i: 0, icon: Iconsax.home_2),
-                item(i: 1, icon: Iconsax.activity),
-                item(i: 2, icon: Iconsax.moon),
-              ],
-            ),
-          ),
-        )
-        .animate()
-        .fadeIn(duration: 480.ms)
-        .slideY(
-          begin: 0.25,
-          end: 0,
-          duration: 560.ms,
-          curve: Curves.easeOutCubic,
-        );
   }
 }

@@ -497,21 +497,7 @@ class _ResultScreenState extends State<ResultScreen> {
     return 'Use the breakdown to identify gaps, then iterate. You can turn this around.';
   }
 
-  Color _mentionColor(double average) {
-    if (average >= 16) {
-      return const Color(0xFF25D39A);
-    }
-    if (average >= 14) {
-      return AppPalette.glowBlue;
-    }
-    if (average >= 12) {
-      return AppPalette.orange;
-    }
-    if (average >= 10) {
-      return const Color(0xFFFFC14A);
-    }
-    return const Color(0xFFFF5A7A);
-  }
+  Color _mentionColor(double average) => AppPalette.mentionColor(average);
 }
 
 class _MiniStats extends StatelessWidget {
@@ -939,7 +925,7 @@ class _NotesBarChart extends StatelessWidget {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return '-';
 
-    final parts = trimmed.split(RegExp(r'\\s+'));
+    final parts = trimmed.split(RegExp(r'\s+'));
     final first = parts.first;
     if (first.length <= 4) return first;
     return first.substring(0, 4);

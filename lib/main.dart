@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/home_screen.dart';
 import 'widgets/app_palette.dart';
 
-void main() {
-  runApp(const NqtiApp());
+const _kThemeKey = 'theme_mode';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  final savedMode = prefs.getString(_kThemeKey);
+  final initialMode = savedMode == 'light' ? ThemeMode.light : ThemeMode.dark;
+  runApp(NqtiApp(initialThemeMode: initialMode));
 }
 
 /// Root of the application.
@@ -15,14 +22,31 @@ void main() {
 /// - `services/` for pure calculation logic
 /// - `screens/` and `widgets/` for presentation
 class NqtiApp extends StatefulWidget {
-  const NqtiApp({super.key});
+  final ThemeMode initialThemeMode;
+
+  const NqtiApp({super.key, required this.initialThemeMode});
 
   @override
   State<NqtiApp> createState() => _NqtiAppState();
 }
 
 class _NqtiAppState extends State<NqtiApp> {
-  final ValueNotifier<ThemeMode> _themeMode = ValueNotifier(ThemeMode.dark);
+  late final ValueNotifier<ThemeMode> _themeMode;
+
+  @override
+  void initState() {
+    super.initState();
+    _themeMode = ValueNotifier(widget.initialThemeMode)
+      ..addListener(_saveTheme);
+  }
+
+  Future<void> _saveTheme() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _kThemeKey,
+      _themeMode.value == ThemeMode.light ? 'light' : 'dark',
+    );
+  }
 
   @override
   void dispose() {

@@ -16,6 +16,14 @@ class AppPalette {
   static const darkSurface = Color(0xFF0B1633);
   static const glowBlue = Color(0xFF2FA4FF);
 
+  static Color mentionColor(double average) {
+    if (average >= 16) return const Color(0xFF25D39A);
+    if (average >= 14) return glowBlue;
+    if (average >= 12) return orange;
+    if (average >= 10) return const Color(0xFFFFC14A);
+    return const Color(0xFFFF5A7A);
+  }
+
   static LinearGradient backgroundGradient(Brightness b) {
     if (b == Brightness.dark) {
       return const LinearGradient(
