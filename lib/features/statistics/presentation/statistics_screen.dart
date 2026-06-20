@@ -212,7 +212,8 @@ class StatisticsScreen extends StatelessWidget {
               ),
             ],
           ),
-        );
+        ),
+      );
       },
     );
   }

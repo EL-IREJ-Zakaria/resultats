@@ -4,6 +4,7 @@ import 'package:animate_do/animate_do.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../providers/app_provider.dart';
 import 'dart:ui';
+import 'dart:math' as math;
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,190 +15,199 @@ class HomeScreen extends StatelessWidget {
       builder: (context, provider, child) {
         final student = provider.currentStudent;
         
-        return Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                const Color(0xFF0A1E3D),
-                const Color(0xFF07142A),
-              ],
+        return Stack(
+          children: [
+            // Cosmic Background with dots
+            CustomPaint(
+              size: Size.infinite,
+              painter: CosmicBackgroundPainter(),
             ),
-          ),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Welcome Section
-                FadeInDown(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(
-                                colors: [AppColors.primary, AppColors.secondary],
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    const Color(0xFF0A1E3D),
+                    const Color(0xFF07142A),
+                  ],
+                ),
+              ),
+            ),
+            SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Welcome Section
+                  FadeInDown(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: LinearGradient(
+                                  colors: [AppColors.primary, AppColors.secondary],
+                                ),
+                              ),
+                              child: const Icon(Icons.person, color: Colors.white, size: 24),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              'Welcome, Scholar',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white.withOpacity(0.9),
                               ),
                             ),
-                            child: const Icon(Icons.person, color: Colors.white, size: 24),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            'Welcome, Scholar',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white.withAlpha(230),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        'Manage your future,',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          ],
                         ),
-                      ),
-                      RichText(
-                        text: TextSpan(
+                        const SizedBox(height: 20),
+                        Text(
+                          'Manage your future,',
                           style: TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.bold,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: 'one grade',
-                              style: TextStyle(
-                                color: AppColors.accent,
-                              ),
-                            ),
-                            TextSpan(
-                              text: ' at a time.',
-                              style: TextStyle(color: Colors.white),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'See what is new in your academic performance',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white.withAlpha(153),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                
-                const SizedBox(height: 30),
-                
-                // Lycée Card
-                FadeInUp(
-                  delay: const Duration(milliseconds: 100),
-                  child: _buildCircularCard(
-                    context,
-                    icon: Icons.school_outlined,
-                    title: 'Lycée',
-                    subtitle: 'Manage your high school records',
-                    gradientColors: [Color(0xFF00C9FF), Color(0xFF0077B6)],
-                  ),
-                ),
-                
-                const SizedBox(height: 20),
-                
-                // Université Card
-                FadeInUp(
-                  delay: const Duration(milliseconds: 200),
-                  child: _buildCircularCard(
-                    context,
-                    icon: Icons.account_balance_outlined,
-                    title: 'Université',
-                    subtitle: 'Manage your university records',
-                    gradientColors: [Color(0xFFFFD60A), Color(0xFFFFA500)],
-                    iconColor: Color(0xFF0A1E3D),
-                  ),
-                ),
-                
-                const SizedBox(height: 20),
-                
-                // Statistiques Card
-                FadeInUp(
-                  delay: const Duration(milliseconds: 300),
-                  child: _buildCircularCard(
-                    context,
-                    icon: Icons.bar_chart_outlined,
-                    title: 'Statistiques',
-                    subtitle: 'Manage your academic statistics',
-                    gradientColors: [Color(0xFFD946EF), Color(0xFF9333EA)],
-                  ),
-                ),
-                
-                const SizedBox(height: 30),
-                
-                // Current Trajectory Section
-                FadeInUp(
-                  delay: const Duration(milliseconds: 400),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Current trajectory',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Color(0xFF1A2F50).withAlpha(128),
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(
-                            color: Colors.white.withAlpha(26),
-                            width: 1,
+                            color: Colors.white,
                           ),
                         ),
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                _buildStatItem(
-                                  value: student?.academicScore.toStringAsFixed(1) ?? '16.4',
-                                  label: 'out of 20',
+                        RichText(
+                          text: TextSpan(
+                            style: TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'one grade',
+                                style: TextStyle(
                                   color: AppColors.accent,
                                 ),
-                                _buildStatItem(
-                                  value: student?.gpa.toStringAsFixed(1) ?? '3.8',
-                                  label: 'GPA',
-                                  color: AppColors.primary,
-                                ),
-                              ],
-                            ),
-                          ],
+                              ),
+                              TextSpan(
+                                text: ' at a time.',
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 8),
+                        Text(
+                          'See what is new in your academic performance',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.white.withOpacity(0.6),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                
-                const SizedBox(height: 20),
-              ],
+                  
+                  const SizedBox(height: 30),
+                  
+                  // Lycée Card
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 100),
+                    child: _buildCircularCard(
+                      context,
+                      icon: Icons.school_outlined,
+                      title: 'Lycée',
+                      subtitle: 'Manage your high school records',
+                      gradientColors: [Color(0xFF00C9FF), Color(0xFF0077B6)],
+                    ),
+                  ),
+                  
+                  const SizedBox(height: 20),
+                  
+                  // Université Card
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 200),
+                    child: _buildCircularCard(
+                      context,
+                      icon: Icons.account_balance_outlined,
+                      title: 'Université',
+                      subtitle: 'Manage your university records',
+                      gradientColors: [Color(0xFFFFD60A), Color(0xFFFFA500)],
+                      iconColor: Color(0xFF0A1E3D),
+                    ),
+                  ),
+                  
+                  const SizedBox(height: 20),
+                  
+                  // Statistiques Card
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 300),
+                    child: _buildCircularCard(
+                      context,
+                      icon: Icons.bar_chart_outlined,
+                      title: 'Statistiques',
+                      subtitle: 'Manage your academic statistics',
+                      gradientColors: [Color(0xFFD946EF), Color(0xFF9333EA)],
+                    ),
+                  ),
+                  
+                  const SizedBox(height: 30),
+                  
+                  // Current Trajectory Section
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 400),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Current trajectory',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Color(0xFF1A2F50).withOpacity(0.5),
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.1),
+                              width: 1,
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  _buildStatItem(
+                                    value: student?.academicScore.toStringAsFixed(1) ?? '16.4',
+                                    label: 'out of 20',
+                                    color: AppColors.accent,
+                                  ),
+                                  _buildStatItem(
+                                    value: student?.gpa.toStringAsFixed(1) ?? '3.8',
+                                    label: 'GPA',
+                                    color: AppColors.primary,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
-          ),
+          ],
         );
       },
     );
@@ -238,10 +248,10 @@ class HomeScreen extends StatelessWidget {
               filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
               child: Container(
                 decoration: BoxDecoration(
-                  color: Color(0xFF1A2F50).withAlpha(102),
+                  color: Color(0xFF1A2F50).withOpacity(0.4),
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
-                    color: Colors.white.withAlpha(26),
+                    color: Colors.white.withOpacity(0.1),
                     width: 1,
                   ),
                 ),
@@ -275,7 +285,7 @@ class HomeScreen extends StatelessWidget {
                       subtitle,
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.white.withAlpha(179),
+                        color: Colors.white.withOpacity(0.7),
                       ),
                     ),
                   ],
@@ -314,7 +324,7 @@ class HomeScreen extends StatelessWidget {
                 label,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.white.withAlpha(153),
+                  color: Colors.white.withOpacity(0.6),
                 ),
               ),
             ),
@@ -323,4 +333,24 @@ class HomeScreen extends StatelessWidget {
       ],
     );
   }
+}
+
+class CosmicBackgroundPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white.withOpacity(0.3)
+      ..style = PaintingStyle.fill;
+
+    final random = math.Random(42);
+    for (int i = 0; i < 100; i++) {
+      final x = random.nextDouble() * size.width;
+      final y = random.nextDouble() * size.height;
+      final radius = random.nextDouble() * 2;
+      canvas.drawCircle(Offset(x, y), radius, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

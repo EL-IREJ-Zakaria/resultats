@@ -171,7 +171,8 @@ class ProfileScreen extends StatelessWidget {
               ),
             ],
           ),
-        );
+        ),
+      );
       },
     );
   }

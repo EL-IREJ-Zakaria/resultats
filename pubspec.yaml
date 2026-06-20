@@ -15,6 +15,7 @@ dependencies:
   fl_chart: ^0.69.2
   animate_do: ^3.3.4
   glassmorphism: ^3.0.0
+  http: ^1.1.0
 
 dev_dependencies:
   flutter_test:
