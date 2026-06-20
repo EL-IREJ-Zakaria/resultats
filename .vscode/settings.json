@@ -1,3 +1,4 @@
 {
-    "debug.enableStatusBarColor": false
+    "debug.enableStatusBarColor": false,
+    "cmake.sourceDirectory": "C:/Users/ellei/Documents/Downloads/resultats/linux"
 }
