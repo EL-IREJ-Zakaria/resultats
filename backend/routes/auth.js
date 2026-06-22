@@ -51,7 +51,8 @@ router.post('/register', [
         fullName: student.fullName,
         academicLevel: student.academicLevel,
         gpa: student.gpa,
-        academicScore: student.academicScore
+        academicScore: student.academicScore,
+        progressPercentage: student.progressPercentage
       }
     });
   } catch (error) {
@@ -102,7 +103,8 @@ router.post('/login', [
         fullName: student.fullName,
         academicLevel: student.academicLevel,
         gpa: student.gpa,
-        academicScore: student.academicScore
+        academicScore: student.academicScore,
+        progressPercentage: student.progressPercentage
       }
     });
   } catch (error) {

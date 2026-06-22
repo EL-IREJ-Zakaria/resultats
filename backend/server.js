@@ -6,6 +6,7 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const app = express();
+const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/scholar_path';
 
 // Middleware
 app.use(cors());
@@ -13,7 +14,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Database connection
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(mongoUri)
   .then(() => console.log('✅ MongoDB Connected'))
   .catch(err => console.error('❌ MongoDB Connection Error:', err));
 
@@ -22,6 +23,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/students', require('./routes/students'));
 app.use('/api/grades', require('./routes/grades'));
 app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/results', require('./routes/results'));
 
 // Health check
 app.get('/api/health', (req, res) => {

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Student = require('../models/Student');
 const { protect } = require('../middleware/auth');
+const { refreshStudentAcademicStats } = require('../services/statisticsService');
 
 // Get current student profile
 router.get('/me', protect, async (req, res) => {
@@ -22,11 +23,11 @@ router.get('/me', protect, async (req, res) => {
 // Update student profile
 router.put('/me', protect, async (req, res) => {
   try {
-    const { fullName, academicLevel, gpa, academicScore } = req.body;
+    const { fullName, academicLevel, gpa, academicScore, progressPercentage } = req.body;
 
     const student = await Student.findByIdAndUpdate(
       req.user._id,
-      { fullName, academicLevel, gpa, academicScore },
+      { fullName, academicLevel, gpa, academicScore, progressPercentage },
       { new: true, runValidators: true }
     );
 
@@ -45,28 +46,11 @@ router.put('/me', protect, async (req, res) => {
 // Get student statistics
 router.get('/me/statistics', protect, async (req, res) => {
   try {
-    const Grade = require('../models/Grade');
-    
-    const grades = await Grade.find({ student: req.user._id });
-    
-    const totalScore = grades.reduce((sum, grade) => sum + grade.score, 0);
-    const averageScore = grades.length > 0 ? totalScore / grades.length : 0;
-    
-    const gpaValue = (averageScore / 20) * 4;
-
-    await Student.findByIdAndUpdate(req.user._id, {
-      gpa: gpaValue,
-      academicScore: averageScore
-    });
+    const results = await refreshStudentAcademicStats(req.user._id);
 
     res.status(200).json({
       success: true,
-      statistics: {
-        totalGrades: grades.length,
-        averageScore,
-        gpa: gpaValue,
-        grades
-      }
+      statistics: results
     });
   } catch (error) {
     res.status(500).json({

@@ -37,6 +37,12 @@ const studentSchema = new mongoose.Schema({
     min: 0,
     max: 20
   },
+  progressPercentage: {
+    type: Number,
+    default: 0,
+    min: 0,
+    max: 100
+  },
   avatar: {
     type: String,
     default: null
@@ -46,7 +52,27 @@ const studentSchema = new mongoose.Schema({
     default: Date.now
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  toJSON: {
+    virtuals: true,
+    transform: (doc, ret) => {
+      ret.id = ret._id.toString();
+      ret.avatarUrl = ret.avatar || '';
+      delete ret.password;
+      delete ret.__v;
+      return ret;
+    }
+  },
+  toObject: {
+    virtuals: true,
+    transform: (doc, ret) => {
+      ret.id = ret._id.toString();
+      ret.avatarUrl = ret.avatar || '';
+      delete ret.password;
+      delete ret.__v;
+      return ret;
+    }
+  }
 });
 
 // Hash password before saving

@@ -3,37 +3,35 @@ const dotenv = require('dotenv');
 const Student = require('./models/Student');
 const Grade = require('./models/Grade');
 const Notification = require('./models/Notification');
+const { calculateResults, buildStudentAcademicUpdate } = require('./utils/resultsCalculator');
 
 dotenv.config();
 
 const sampleData = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI);
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/scholar_path');
     console.log('MongoDB Connected');
 
-    // Clear existing data
     await Student.deleteMany();
     await Grade.deleteMany();
     await Notification.deleteMany();
     console.log('Cleared existing data');
 
-    // Create sample student
     const student = await Student.create({
       fullName: 'Demo Student',
       email: 'demo@scholarpath.com',
       password: 'password123',
-      academicLevel: 'Lycée',
-      gpa: 3.8,
-      academicScore: 16.4
+      academicLevel: 'Lycée'
     });
     console.log('Sample student created');
 
-    // Create sample grades
     const grades = [
       {
         student: student._id,
         subjectName: 'Mathematics',
         score: 18.5,
+        maxScore: 20,
+        coefficient: 3,
         semester: '1',
         year: '2024',
         category: 'Lycée'
@@ -42,6 +40,8 @@ const sampleData = async () => {
         student: student._id,
         subjectName: 'Physics',
         score: 17.0,
+        maxScore: 20,
+        coefficient: 2,
         semester: '1',
         year: '2024',
         category: 'Lycée'
@@ -50,6 +50,8 @@ const sampleData = async () => {
         student: student._id,
         subjectName: 'Chemistry',
         score: 16.5,
+        maxScore: 20,
+        coefficient: 2,
         semester: '1',
         year: '2024',
         category: 'Lycée'
@@ -58,6 +60,8 @@ const sampleData = async () => {
         student: student._id,
         subjectName: 'Biology',
         score: 15.0,
+        maxScore: 20,
+        coefficient: 2,
         semester: '1',
         year: '2024',
         category: 'Lycée'
@@ -66,6 +70,8 @@ const sampleData = async () => {
         student: student._id,
         subjectName: 'English',
         score: 14.5,
+        maxScore: 20,
+        coefficient: 1,
         semester: '1',
         year: '2024',
         category: 'Lycée'
@@ -74,16 +80,19 @@ const sampleData = async () => {
         student: student._id,
         subjectName: 'Computer Science',
         score: 19.0,
+        maxScore: 20,
+        coefficient: 3,
         semester: '2',
         year: '2024',
         category: 'Université'
       }
     ];
 
-    await Grade.insertMany(grades);
+    const createdGrades = await Grade.create(grades);
+    const results = calculateResults(createdGrades);
+    await Student.findByIdAndUpdate(student._id, buildStudentAcademicUpdate(results));
     console.log('Sample grades created');
 
-    // Create sample notifications
     const notifications = [
       {
         student: student._id,
@@ -112,7 +121,7 @@ const sampleData = async () => {
       {
         student: student._id,
         title: 'Academic Update',
-        message: 'Your GPA has improved to 3.8',
+        message: `Your average is now ${results.averageScore}/20`,
         type: 'announcement',
         icon: 'announcement',
         isRead: false
@@ -122,8 +131,8 @@ const sampleData = async () => {
     await Notification.insertMany(notifications);
     console.log('Sample notifications created');
 
-    console.log('\n✅ Database seeded successfully!');
-    console.log('\n📝 Login credentials:');
+    console.log('\nDatabase seeded successfully!');
+    console.log('\nLogin credentials:');
     console.log('Email: demo@scholarpath.com');
     console.log('Password: password123\n');
 
